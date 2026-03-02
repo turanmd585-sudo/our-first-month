@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Our One Month ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family: Arial;
+background: linear-gradient(to right,#ff4e50,#fc913a);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* Secret Page */
+#secret{
+display:none;
+padding:50px;
+}
+
+/* Hearts */
+.heart{
+position:absolute;
+font-size:25px;
+animation: float 6s infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-200px) rotate(360deg);}
+100%{transform:translateY(0);}
+}
+
+/* Gallery */
+.gallery img{
+width:200px;
+margin:10px;
+border-radius:20px;
+box-shadow:0 0 15px white;
+}
+
+/* Button */
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4e50;
+font-size:18px;
+cursor:pointer;
+}
+
+input{
+padding:10px;
+border-radius:10px;
+border:none;
+}
+
+</style>
+</head>
+<body>
+
+<!-- PASSWORD PAGE -->
+<div id="login">
+<h2>Enter Password ❤️</h2>
+<input type="password" id="password">
+<br><br>
+<button onclick="checkPassword()">Enter</button>
+<p id="wrong"></p>
+</div>
+
+<!-- SECRET CONTENT -->
+<div id="secret">
+
+<h1>Happy One Month My Love ❤️</h1>
+
+<p>Every moment with you is special...</p>
+
+<!-- Countdown -->
+<h2>Countdown to Forever 💍</h2>
+<p id="countdown"></p>
+
+<!-- Surprise Button -->
+<button onclick="showMessage()">Click For Surprise</button>
+
+<!-- Gallery -->
+<h2>Our Memories 📸</h2>
+<div class="gallery">
+<img src="https://source.unsplash.com/200x200/?love">
+<img src="https://source.unsplash.com/200x200/?couple">
+<img src="https://source.unsplash.com/200x200/?romantic">
+</div>
+
+<!-- Music -->
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+</div>
+
+<script>
+
+/* PASSWORD */
+function checkPassword(){
+var pass=document.getElementById("password").value;
+
+if(pass=="iloveyou"){
+document.getElementById("login").style.display="none";
+document.getElementById("secret").style.display="block";
+startCountdown();
+createHearts();
+}
+else{
+document.getElementById("wrong").innerHTML="Wrong Password 💔";
+}
+}
+
+/* Countdown */
+function startCountdown(){
+var future=new Date();
+future.setDate(future.getDate()+365);
+
+setInterval(function(){
+var now=new Date();
+var diff=future-now;
+
+var days=Math.floor(diff/(1000*60*60*24));
+document.getElementById("countdown").innerHTML=days+" Days Until Forever ❤️";
+},1000);
+}
+
+/* Surprise Message */
+function showMessage(){
+alert("I’m lucky to have you ❤️ You are my forever!");
+}
+
+/* Floating Hearts */
+function createHearts(){
+for(let i=0;i<20;i++){
+let heart=document.createElement("div");
+heart.innerHTML="❤️";
+heart.classList.add("heart");
+heart.style.left=Math.random()*100+"vw";
+heart.style.top=Math.random()*100+"vh";
+heart.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(heart);
+}
+}
+
+</script>
+
+</body>
+</html>
